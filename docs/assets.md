@@ -68,3 +68,11 @@ Web derivatives use H.264 video at 720×1280 (OneShop: 720×1200), 30 fps and ap
 The macOS-only helper `scripts/transcode-animation.swift` accepts source and output paths. To regenerate a web copy on macOS, compile it with `swiftc scripts/transcode-animation.swift -o /tmp/revboost-transcode`, then run `/tmp/revboost-transcode '/path/to/source.mp4' '/path/to/output.mp4'`. It requires access to the macOS media decoder. This helper is not part of the website build or runtime.
 
 Browser automation was unavailable during implementation, so native browser playback, dialog keyboard behaviour and responsive visual screenshots require a later browser/device review. The production build, TypeScript, lint and static asset/media checks are independently verified.
+
+## Current homepage — Designade reference
+
+The current redesign uses https://www.itsdesignade.com/ as a structural and visual reference: a flat black-and-white canvas, oversized mixed-weight typography, project-led storytelling, large media panels, simple service rows, client identities and a direct project enquiry form. The reference HTML, public stylesheet and sharing image were reviewed. No Designade imagery, text, fonts, source scripts, logos, client claims or contact details were copied into the project.
+
+RevBoost's homepage has its own live-text hero, three original portfolio showcases beside a sticky work introduction, all eight service links, all ten supplied client logos, the four-stage process, FAQs and the shared enquiry form. The accepted compact single-row motion collection still moves left to right, with the same pause, reduced-motion and click-to-play behaviour. Blue and orange remain the RevBoost accents. All home-specific changes are in `src/app/page.tsx` and `src/app/home.css`; the remaining page layouts and content are retained.
+
+The enquiry form on Home shares its validation, delivery configuration and email-draft fallback with Contact. Direct sending still requires the configured production mail provider and server deployment described in README.md. No real enquiry was sent during QA. Existing portfolio permission states remain unchanged. Browser/device visual review remains unavailable in this session.

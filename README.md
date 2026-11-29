@@ -17,7 +17,7 @@ Open http://127.0.0.1:3000. For a production run, use `npm run build` followed b
 - `src/content/services.ts`: service scope, process, CTA and FAQs.
 - `src/content/work.ts`: project copy, image references, credits and approval state.
 - `src/app/globals.css`: shared visual tokens and interior-page layouts.
-- `src/app/home.css`: scoped homepage redesign, responsive compositions and finite entrance motion.
+- `src/app/home.css`: the Designade-inspired homepage, responsive project panels, editorial typography and finite entrance motion.
 - `src/content/clients.ts`: the ten user-supplied client logos, labels and intrinsic dimensions.
 - `src/content/animations.ts`: eight supplied animation films, poster descriptions and categories.
 - `src/components/animation-showcase.tsx`: a continuous left-to-right film row, pause controls and a video dialog.
