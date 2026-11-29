@@ -1,0 +1,4 @@
+'use client';
+import {useEffect,useState} from 'react';
+import Link from '@/components/link';
+export default function Receipt(){const [accepted,setAccepted]=useState(false);useEffect(()=>{fetch('/api/receipt',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>setAccepted(d?.accepted===true)).catch(()=>{});},[]);return <><h1>{accepted?'We received your enquiry.':'Let’s start a conversation.'}</h1><p className="lead">{accepted?'Thanks for sharing your plans with us. We’ll review your brief and follow up using the email address you provided.':'Have a project in mind? Share a few details through our project enquiry form.'}</p><div className="actions"><Link className="button" href={accepted?'/work':'/contact#project-enquiry'}>{accepted?'Explore our work':'Go to the enquiry form'}</Link><Link className="text-link" href="/">Return home<span className="link-line"/></Link></div></>}

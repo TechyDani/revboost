@@ -1,0 +1,6 @@
+import type {Metadata} from 'next';
+import {Mail,Globe2,MessagesSquare} from 'lucide-react';
+import {Eyebrow} from '@/components/shared';
+import ContactForm from '@/components/contact-form';
+export const metadata:Metadata={title:'Contact RevBoost | Start a Project',description:'Tell RevBoost what you’re building. Share your goals and start a conversation about marketing, branding or digital development.',alternates:{canonical:'/contact'}};
+export default function Contact(){return <section className="container contact-page"><div className="contact-opening"><Eyebrow>Good things start with a conversation</Eyebrow><h1>Tell us what<br/>you’re <span className="blue">building.</span></h1><p className="lead">Share what you want to achieve, where you’re starting from and when you’d like to begin. We’ll review your brief and get back to you about the next step.</p><div className="contact-details"><a href="mailto:info@revboost.com"><Mail size={22}/><div><span>Prefer email?</span><strong>info@revboost.com</strong></div></a><div><Globe2 size={23}/><p>Islamabad, Pakistan<br/><strong>Working worldwide</strong></p></div><div><MessagesSquare size={22}/><p>One focused project or a connected plan.<br/><strong>Let’s find the right starting point.</strong></p></div></div></div><ContactForm/></section>}

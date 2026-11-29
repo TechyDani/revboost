@@ -1,0 +1,16 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {createHmac,createHash} from 'node:crypto';
+import {enquirySchema,serviceOptions} from '@/content/enquiry';
+export const runtime='nodejs';
+// Provider-side idempotency remains authoritative across instances and cold starts.
+const limits=new Map<string,{count:number;until:number}>();
+export async function POST(request:NextRequest){
+ const origin=request.headers.get('origin');if(origin&&origin!==request.nextUrl.origin)return NextResponse.json({error:'Invalid origin.'},{status:403});
+ if(Number(request.headers.get('content-length')||0)>16000)return NextResponse.json({error:'Request too large.'},{status:413});
+ let body;try{const raw=await request.text();if(raw.length>16000)return NextResponse.json({error:'Request too large.'},{status:413});body=JSON.parse(raw);}catch{return NextResponse.json({error:'Invalid request.'},{status:400});}
+ const parsed=enquirySchema.safeParse(body);if(!parsed.success){const errors:Record<string,string>={};for(const issue of parsed.error.issues)errors[String(issue.path[0])]=issue.message;return NextResponse.json({errors},{status:422});}
+ const apiKey=process.env.RESEND_API_KEY;const secret=process.env.RECEIPT_SECRET;if(!apiKey||!secret)return NextResponse.json({error:'Email delivery is not configured.'},{status:503});
+ const d=parsed.data;const ip=request.headers.get('x-forwarded-for')?.split(',')[0]||'unknown';const key=createHash('sha256').update(ip).digest('hex');const now=Date.now();for(const [k,v]of limits)if(v.until<now)limits.delete(k);const limit=limits.get(key)||{count:0,until:now+600000};if(limit.count>=5)return NextResponse.json({error:'Please try again later.'},{status:429,headers:{'Retry-After':'600'}});limit.count++;limits.set(key,limit);
+ const label=serviceOptions.find(s=>s.value===d.service)?.label;
+ try{const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json','Idempotency-Key':`enquiry-${d.submissionId}`},body:JSON.stringify({from:process.env.ENQUIRY_FROM||'RevBoost Website <website@revboost.com>',to:[process.env.ENQUIRY_TO||'info@revboost.com'],reply_to:d.email,subject:`Project enquiry: ${label}`,text:`Name: ${d.name}\nEmail: ${d.email}\nCompany: ${d.company}\nWebsite: ${d.website}\nService: ${label}\nCountry/time zone: ${d.country}\nBudget: ${d.currency} ${d.budget}\nTarget start: ${d.start}\n\n${d.brief}`}),signal:AbortSignal.timeout(15000)});if(!response.ok)return NextResponse.json({error:'Your enquiry couldn’t be sent. Please try again or email us directly.'},{status:502});const accepted=await response.json();if(!accepted.id)return NextResponse.json({error:'Delivery was not confirmed.'},{status:502});const payload=Buffer.from(JSON.stringify({accepted:accepted.id,exp:now+600000})).toString('base64url');const sig=createHmac('sha256',secret).update(payload).digest('base64url');const res=NextResponse.json({accepted:true});res.cookies.set('revboost_receipt',`${payload}.${sig}`,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/contact/thank-you',maxAge:600});return res;}catch{return NextResponse.json({error:'Delivery could not be confirmed. Retry with the same form or email us directly.'},{status:502});}
+}
