@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from '@/components/link';
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
-import { Film, Pause, Play, VolumeX, X } from 'lucide-react';
+import { Pause, Play, VolumeX, X } from 'lucide-react';
 import { animations, type Animation } from '@/content/animations';
 import './animation-showcase.css';
 
@@ -50,23 +50,12 @@ export default function AnimationShowcase() {
     <section className="motion-showcase" id="animations" aria-labelledby="motion-heading">
       <div className="container">
         <div className="motion-heading" data-reveal>
-          <div>
-            <p className="motion-eyebrow"><Film size={16} strokeWidth={1.5} aria-hidden="true" /> The motion collection</p>
-            <h2 id="motion-heading">Some ideas<br />need to <em>move.</em></h2>
-          </div>
-          <div className="motion-intro">
-            <p>Brand stories, playful characters and products in motion. A collection of films made to bring the message to life.</p>
-            <a href="#motion-films" className="motion-explore">Find your next favourite <span aria-hidden="true">+</span></a>
-          </div>
-        </div>
-
-        <div className="motion-toolbar">
-          <p className="motion-result-count">{animations.length} films · Select a film to watch</p>
+          <h2 id="motion-heading">The motion collection<span>.</span></h2>
           <div className="motion-row-controls">
             <span className="motion-reduced-note">Motion off · Your device preference</span>
-            <button className="motion-pause" ref={pauseControl} type="button" onClick={() => { if (paused && viewport.current) viewport.current.scrollLeft = 0; setPaused(!paused); }} aria-pressed={paused} aria-controls="motion-films">
+            <button className="motion-pause" ref={pauseControl} type="button" onClick={() => { if (paused && viewport.current) viewport.current.scrollLeft = 0; setPaused(!paused); }} aria-pressed={paused} aria-controls="motion-films" aria-label={paused ? 'Resume film row' : 'Pause film row'}>
               {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-              {paused ? 'Resume movement' : 'Pause movement'}
+              {paused ? 'Resume' : 'Pause'}
             </button>
           </div>
         </div>
@@ -82,7 +71,7 @@ export default function AnimationShowcase() {
                       <span className="motion-film-top"><span>{film.category}</span><span>{film.duration}</span></span>
                       <span className="motion-play"><Play size={24} fill="currentColor" strokeWidth={0} aria-hidden="true" /><span>Play film</span></span>
                     </a>
-                    <div className="motion-film-caption"><h3><a href={film.src} tabIndex={duplicate ? -1 : undefined} onClick={event => openFilm(event, film, duplicate)} aria-haspopup="dialog">{film.title}</a></h3><p>{film.subtitle}</p></div>
+                    <div className="motion-film-caption"><h3><a href={film.src} tabIndex={duplicate ? -1 : undefined} onClick={event => openFilm(event, film, duplicate)} aria-haspopup="dialog">{film.title}</a></h3></div>
                   </article>
                 ))}
               </div>
@@ -90,7 +79,6 @@ export default function AnimationShowcase() {
           </div>
         </div>
 
-        <div className="motion-bottom"><p>Have a story waiting to move?</p><Link href="/contact?service=social-media-marketing#project-enquiry">Let’s make it happen <span aria-hidden="true">+</span></Link></div>
       </div>
 
       <dialog className="motion-dialog" ref={dialog} aria-labelledby="motion-player-title" aria-describedby="motion-player-description" onCancel={event => { event.preventDefault(); closeFilm(); }} onClick={event => { if (event.target === dialog.current) closeFilm(); }}>

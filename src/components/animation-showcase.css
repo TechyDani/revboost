@@ -1,5 +1,5 @@
 .motion-showcase {
-  padding-block: 94px 48px;
+  padding-block: 52px 28px;
   background: #0c1325;
   color: #f8faff;
   position: relative;
@@ -16,23 +16,14 @@
   pointer-events: none;
   z-index: -1;
 }
-.motion-heading { display: flex; justify-content: space-between; align-items: end; gap: 50px; margin-bottom: 42px; }
-.motion-eyebrow { display: flex; align-items: center; gap: 11px; color: #bcc9e5; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 26px; }
-.motion-eyebrow svg { color: #fe8102; }
-.home-page .motion-heading h2 { font-size: clamp(42px, 4.8vw, 70px); font-weight: 600; line-height: 1.04; letter-spacing: -.055em; }
-.motion-heading h2 em { font-style: normal; color: #a8bfff; position: relative; }
-.motion-heading h2 em::after { content: ''; position: absolute; height: 3px; background: #fe8102; left: 2px; right: 3px; bottom: -8px; transform: rotate(-3deg); }
-.motion-intro { max-width: 340px; padding-bottom: 3px; }
-.motion-intro > p { font-size: 17px; line-height: 1.8; color: #b0bdd6; }
-.motion-explore { display: inline-flex; align-items: center; gap: 24px; min-height: 44px; margin-top: 20px; color: #e4ebfc; font-size: 14px; }
-.motion-explore > span { color: #fe8102; font-size: 22px; }
-.motion-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-block: 1px solid #ffffff24; padding-block: 19px; margin-bottom: 32px; }
-.motion-result-count { color: #a8b6d2; font-size: 14px; }
+.motion-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 18px; }
+.home-page .motion-heading h2 { font-size: clamp(30px, 3.2vw, 46px); font-weight: 600; line-height: 1.12; letter-spacing: -.045em; }
+.motion-heading h2 > span { color: #fe8102; }
 .motion-row-controls { display: flex; align-items: center; gap: 16px; }
 .motion-pause { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; border-radius: 50px; border: 1px solid #ffffff30; padding: 10px 17px; background: #ffffff08; color: #e4ebfc; font-size: 14px; }
 .motion-pause:hover { background: #ffffff17; }
 .motion-reduced-note { display: none; color: #a8b6d2; font-size: 12px; }
-.motion-film-viewport { --motion-gap: 24px; --motion-card-width: clamp(240px, 22vw, 300px); width: 100vw; margin-inline: calc(50% - 50vw); overflow-x: auto; overflow-y: hidden; scroll-margin-top: 100px; scrollbar-width: none; scrollbar-color: #50668e transparent; padding-block: 8px 18px; mask-image: linear-gradient(90deg, transparent, black 24px, black calc(100% - 24px), transparent); }
+.motion-film-viewport { --motion-gap: 24px; --motion-card-width: clamp(240px, 22vw, 300px); width: 100vw; margin-inline: calc(50% - 50vw); overflow-x: auto; overflow-y: hidden; scroll-margin-top: 100px; scrollbar-width: none; scrollbar-color: #50668e transparent; padding-block: 6px 8px; mask-image: linear-gradient(90deg, transparent, black 24px, black calc(100% - 24px), transparent); }
 .motion-film-track { display: flex; width: max-content; animation: motion-row-right var(--motion-cycle, 56s) linear infinite; will-change: transform; }
 .motion-film-group { display: flex; flex: 0 0 auto; gap: var(--motion-gap); padding-right: var(--motion-gap); }
 .motion-film { flex: 0 0 var(--motion-card-width); width: var(--motion-card-width); min-width: 0; }
@@ -53,15 +44,11 @@
 .motion-play { display: inline-flex; gap: 13px; align-items: center; position: absolute; bottom: 19px; left: 17px; z-index: 1; color: white; font-size: 14px; font-weight: 500; }
 .motion-play > svg { box-sizing: content-box; background: #3864e8; border: 1px solid #aac0ff44; padding: 16px; border-radius: 50%; box-shadow: 0 3px 15px #0002; transition: background .2s, transform .2s; }
 .motion-play > span { text-shadow: 0 2px 12px #0009; }
-.motion-film-caption { padding-top: 17px; }
+.motion-film-caption { padding-top: 10px; }
 .motion-film-caption h3 { font-size: 23px; line-height: 1.3; font-weight: 500; letter-spacing: -.035em; }
 .motion-film-caption h3 a { display: inline-block; min-height: 36px; }
 .motion-film-caption p { color: #9fadca; font-size: 14px; line-height: 1.6; margin-top: 3px; }
 .motion-film-caption a:hover { color: #b7caff; }
-.motion-bottom { display: flex; align-items: center; justify-content: space-between; gap: 25px; border-top: 1px solid #ffffff24; padding-top: 27px; margin-top: 45px; }
-.motion-bottom p { color: #bac6df; font-size: 16px; }
-.motion-bottom a { display: flex; gap: 25px; align-items: center; min-height: 44px; font-size: 14px; }
-.motion-bottom a > span { font-size: 22px; color: #fe8102; }
 .motion-dialog { width: min(1020px, calc(100% - 48px)); max-width: none; max-height: calc(100dvh - 48px); border: 1px solid #6379aa55; border-radius: 22px; padding: 0; color: #f7f9ff; background: #101a30; overflow: auto; overscroll-behavior: contain; }
 .motion-dialog::backdrop { background: #050915dd; backdrop-filter: blur(13px); }
 .motion-player-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); }
@@ -87,7 +74,7 @@
   .motion-film-cover:hover .motion-play > svg { background: #234cca; transform: scale(1.06); }
 }
 @media (max-width: 1199px) {
-  .motion-showcase { padding-top: 80px; }
+  .motion-showcase { padding-top: 46px; }
 
   .motion-film-top { left: 9px; right: 9px; top: 10px; gap: 6px; }
   .motion-film-top > span { font-size: 12px; padding: 6px 8px; }
@@ -96,8 +83,6 @@
 }
 @media (max-width: 1023px) {
   .motion-film-viewport { --motion-card-width: 250px; --motion-gap: 20px; }
-  .motion-intro { max-width: 300px; }
-  .motion-intro > p { font-size: 16px; }
   .motion-dialog { width: calc(100% - 36px); }
   .motion-player-layout { grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr); }
   .motion-player-info { padding: 30px 25px; }
@@ -107,15 +92,11 @@
   .motion-player-stage video { height: min(70dvh, 700px); }
 }
 @media (max-width: 767px) {
-  .motion-showcase { padding-block: 62px 35px; }
-  .motion-heading { display: block; margin-bottom: 30px; }
-  .motion-eyebrow { font-size: 12px; margin-bottom: 22px; }
-  .home-page .motion-heading h2 { font-size: 43px; }
-  .motion-intro { max-width: 430px; margin-top: 30px; }
-  .motion-intro > p { font-size: 16px; line-height: 1.8; }
-  .motion-explore { margin-top: 13px; }
-  .motion-toolbar { gap: 13px; padding-block: 17px; align-items: center; flex-wrap: wrap; margin-bottom: 25px; }
-  .motion-result-count { font-size: 12px; }
+  .motion-showcase { padding-block: 36px 20px; }
+  .motion-heading { align-items: center; gap: 16px; margin-bottom: 14px; }
+  .home-page .motion-heading h2 { font-size: 30px; max-width: 240px; }
+  .motion-row-controls { flex-shrink: 0; }
+  .motion-reduced-note { max-width: 120px; line-height: 1.6; }
   .motion-pause { font-size: 13px; padding-inline: 13px; }
   .motion-film-viewport { --motion-card-width: 220px; --motion-gap: 16px; }
   .motion-film-cover { aspect-ratio: 3 / 4.3; border-radius: 11px; }
@@ -124,12 +105,9 @@
   .motion-film-top > span:last-child { font-size: 12px; padding: 5px 8px; }
   .motion-play { bottom: 12px; left: 11px; gap: 9px; font-size: 12px; }
   .motion-play > svg { width: 17px; height: 17px; padding: 11px; }
-  .motion-film-caption { padding-top: 13px; }
+  .motion-film-caption { padding-top: 8px; }
   .motion-film-caption h3 { font-size: 20px; }
   .motion-film-caption p { font-size: 14px; margin-top: 2px; line-height: 1.6; }
-  .motion-bottom { display: block; margin-top: 32px; padding-top: 23px; }
-  .motion-bottom p { font-size: 16px; }
-  .motion-bottom a { margin-top: 10px; }
   .motion-dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); border-radius: 15px; }
   .motion-player-layout { grid-template-columns: minmax(0, 1fr); }
   .motion-player-stage { padding: 12px; }
@@ -144,7 +122,7 @@
   .motion-player-info > .motion-player-cta { margin-top: 23px; }
 }
 @media (max-width: 374px) {
-  .home-page .motion-heading h2 { font-size: 38px; }
+  .home-page .motion-heading h2 { font-size: 27px; }
   .motion-film-viewport { --motion-card-width: 205px; }
   .motion-film-caption h3 { font-size: 18px; }
   .motion-play { left: 9px; gap: 7px; }
