@@ -6,6 +6,7 @@ import { Eyebrow, FAQ, ServiceIcon, WorldGraphic } from '@/components/shared';
 import { visibleProjects, portfolioPreview } from '@/content/work';
 import { commonFaqs, groups, groupDescriptions, services, stages } from '@/content/services';
 import { clients } from '@/content/clients';
+import AnimationShowcase from '@/components/animation-showcase';
 import './home.css';
 
 export const metadata: Metadata = {
@@ -84,6 +85,8 @@ export default function Home() {
         </div>
         {portfolioPreview && <p className="home-credit">Portfolio preview · Original work credited to Danyal Khan. Client-use approvals pending.</p>}
       </section>
+
+      <AnimationShowcase />
 
       <section className="home-expertise" aria-labelledby="expertise-heading">
         <div className="container home-expertise-grid">

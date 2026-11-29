@@ -6,3 +6,6 @@ out/
 !.env.example
 *.tsbuildinfo
 .DS_Store
+
+# AVFoundation temporary fast-start copies
+*.mp4.sb-*

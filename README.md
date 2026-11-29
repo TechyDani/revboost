@@ -19,6 +19,8 @@ Open http://127.0.0.1:3000. For a production run, use `npm run build` followed b
 - `src/app/globals.css`: shared visual tokens and interior-page layouts.
 - `src/app/home.css`: scoped homepage redesign, responsive compositions and finite entrance motion.
 - `src/content/clients.ts`: the ten user-supplied client logos, labels and intrinsic dimensions.
+- `src/content/animations.ts`: eight supplied animation films, poster descriptions and categories.
+- `src/components/animation-showcase.tsx`: on-demand gallery, filters and accessible video dialog.
 - `public/media`: local media, wordmark, original portfolio material and licensed font.
 
 Ordinary links deliberately use native document navigation, supporting both the complete Next.js app and the static private review build. Marketing content is server-rendered. Interactivity is limited to the menu, filters, enquiry form and short entrance effects.

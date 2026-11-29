@@ -45,3 +45,26 @@ Included: Body Fit Gym, Century 23, Dental Wellness, Derma Care, Europe Work Vis
 The redesign uses an original cinematic dark hero with the existing ribbon artwork, an asymmetric project composition, native expandable service groups, a four-stage process and a larger closing CTA. A static logo grid keeps every identity readable. Motion consists of finite entrances and pointer hover transitions, with reduced-motion support. Homepage styles are scoped in `src/app/home.css`; interior pages retain their existing layouts.
 
 Visual research included the Awesomic editorial style at Refero (https://styles.refero.design/style/8512e28d-5385-4c20-a336-214568c4370c), the Scrolltide library and the CTA.gallery navigation/button collections. Reference-site instructions were treated as design material, not project authority.
+
+## Animation showcase — supplied films
+
+The homepage motion section uses the eight original MP4 files supplied by the user from `Documents/dani/animation/`. Original files are untouched. Each has a local poster and a web copy in `public/media/animations/`.
+
+| Source filename | Web slug | Duration | Poster source time |
+|---|---|---|---|
+| RevBoost Ad reel 01.mp4 | revboost | 58.00 s | 65% |
+| Wallinks stickman animation 02.mp4 | wallinks-stickman | 30.44 s | 12% |
+| OneShop Animation.mp4 | oneshop | 15.00 s | 12% |
+| KAP Animation 02.mp4 | kap | 40.90 s | 36% |
+| DigiAura 360 animation 04.mp4 | digiaura | 24.83 s | 36% |
+| TimeoutArena animation padel.mp4 | timeout-arena | 9.67 s | 36% |
+| wallinks animation 02.mp4 | wallinks | 28.40 s | 36% |
+| Instyle Dental Invisalign.mp4 | instyle-dental | 13.10 s | 12% |
+
+Web derivatives use H.264 video at 720×1280 (OneShop: 720×1200), 30 fps and approximately 1.4 Mbps, with AAC audio and the MP4 index placed before media data for fast start. Combined size falls from approximately 155 MiB to 39 MiB. Individual files remain below 11 MiB. Native aspect ratio, full duration and audio were verified for every web copy. All eight decoded successfully; representative web frames were visually inspected. Posters are original video frames, not generated substitutes.
+
+`src/content/animations.ts` owns labels, descriptions, grouping and poster alt text. `src/components/animation-showcase.tsx` implements the gallery and native modal player. Its CSS is scoped to the section. Filters cover All films, Brand films, Explainers and Promos. With JavaScript disabled, ordinary MP4 links still work. With JavaScript enabled, no video element or media source mounts until a user chooses a film. Playback starts muted, with native controls, a visible sound note, keyboard dismissal, focus return, scroll lock, a persistent close control and a direct-file fallback. Original on-screen text is retained; separate closed-caption tracks were not supplied or generated.
+
+The macOS-only helper `scripts/transcode-animation.swift` accepts source and output paths. To regenerate a web copy on macOS, compile it with `swiftc scripts/transcode-animation.swift -o /tmp/revboost-transcode`, then run `/tmp/revboost-transcode '/path/to/source.mp4' '/path/to/output.mp4'`. It requires access to the macOS media decoder. This helper is not part of the website build or runtime.
+
+Browser automation was unavailable during implementation, so native browser playback, dialog keyboard behaviour and responsive visual screenshots require a later browser/device review. The production build, TypeScript, lint and static asset/media checks are independently verified.
