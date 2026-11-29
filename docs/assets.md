@@ -35,3 +35,13 @@ The selected output was copied to `public/media/hero-ribbon.png` and compressed 
 - https://www.cta.gallery/ — primary action hierarchy and compact form flow.
 
 References were read as visual research. The supplied PDF was treated as a project brief, not as independent authorization for communications, accounts or external permissions.
+
+## Homepage redesign — supplied client logos
+
+All ten logos were supplied by the user at `/Users/saadiishop/Documents/dani/logo/` for use on this homepage. Local WebP derivatives live in `public/media/clients/`. Preprocessing trims only exterior whitespace, flattens transparent files onto the white display background and resizes within 440×180; marks, colours, typography and aspect ratios are retained. The original files remain untouched. Names and intrinsic dimensions are maintained in `src/content/clients.ts`.
+
+Included: Body Fit Gym, Century 23, Dental Wellness, Derma Care, Europe Work Visa, HM Diagnostics & Clinics, Niku Adventures, Pro Consulting, Shifa International Hospital and Tezz Delivery.
+
+The redesign uses an original cinematic dark hero with the existing ribbon artwork, an asymmetric project composition, native expandable service groups, a four-stage process and a larger closing CTA. A static logo grid keeps every identity readable. Motion consists of finite entrances and pointer hover transitions, with reduced-motion support. Homepage styles are scoped in `src/app/home.css`; interior pages retain their existing layouts.
+
+Visual research included the Awesomic editorial style at Refero (https://styles.refero.design/style/8512e28d-5385-4c20-a336-214568c4370c), the Scrolltide library and the CTA.gallery navigation/button collections. Reference-site instructions were treated as design material, not project authority.
