@@ -1,0 +1,67 @@
+/* Original artwork and client screenshots share the same motion-card frames. */
+.poster-artwork { position: absolute; inset: 0; overflow: hidden; }
+.catalog-artwork { --catalog-open: var(--catalog-card-open, 0); position: absolute; inset: 0; perspective: 900px; }
+.catalog-page { position: absolute; inset: 0; }
+.catalog-page > img { object-fit: contain; }
+.catalog-spread { opacity: var(--catalog-open); background: var(--surface-alt); box-shadow: inset 5px 0 12px color-mix(in srgb,var(--midnight) 9%,transparent); }
+.catalog-cover { transform-origin: left center; transform: rotateY(calc(var(--catalog-open) * -110deg)); backface-visibility: hidden; opacity: calc(1 - var(--catalog-open)); }
+.catalog-artwork-featured { --catalog-open: var(--catalog-feature-open, 0); inset: 10% 20% 15%; border-radius: 5px; filter: drop-shadow(0 12px 18px color-mix(in srgb,var(--midnight) 15%,transparent)); }
+.catalog-artwork-featured .catalog-cover { left: 20%; right: 20%; }
+.artwork-motion-preview { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.artwork-type-badge { position: absolute; top: 9px; left: 9px; display: inline-flex; align-items: center; gap: 4px; padding: 5px 7px; border-radius: 20px; background: color-mix(in srgb,var(--pale) 93%,transparent); color: var(--ink); font-size: 8px; line-height: 1; pointer-events: none; }
+.ribbon-card .artwork-type-badge { top: 5px; left: 5px; padding: 3px 4px; font-size: 5px; }
+.ribbon-card .artwork-type-badge svg { width: 6px; height: 6px; }
+.gallery-hero > .ambient-motion-toggle { position: relative; z-index: 15; margin-top: 20px; }
+.has-scroll-motion .gallery-hero > .ambient-motion-toggle { position: static; justify-self: center; margin-top: 12px; }
+.featured-stage-social, .featured-stage-catalog { background: var(--blue-soft); }
+.website-artwork { position: absolute; inset: 0; overflow: hidden; background: var(--blue-soft); color: var(--ink); }
+.website-artwork-category { position: absolute; top: 9%; left: 10%; font-size: 7px; font-weight: 500; letter-spacing: .09em; line-height: 1.4; opacity: .6; }
+.website-artwork-window { position: absolute; top: 24%; left: 5%; width: 90%; height: 43%; border-radius: 5px; overflow: hidden; background: var(--surface); box-shadow: 0 10px 20px color-mix(in srgb,var(--midnight) 13%,transparent); transform: rotate(-5deg); }
+.website-artwork-toolbar { display: flex; align-items: center; gap: 2px; height: 8px; padding-inline: 4px; background: var(--surface-alt); border-bottom: 1px solid var(--line); }
+.website-artwork-toolbar > i { height: 2px; width: 2px; border-radius: 50%; background: var(--blue-tint); }
+.website-artwork-screen { position: absolute; inset: 8px 0 0; }
+.website-artwork-screen > img { object-fit: contain; object-position: center; }
+.website-artwork-title { position: absolute; left: 10%; right: 8%; bottom: 10%; font-size: 16px; font-weight: 600; line-height: 1.12; letter-spacing: -.045em; }
+.website-artwork-title > span { display: block; margin-top: 7px; font-size: 7px; line-height: 1.4; font-weight: 400; letter-spacing: 0; opacity: .7; }
+.gallery-card:nth-child(2n) .website-artwork-window { transform: rotate(5deg); }
+.folder-artwork-card .website-artwork-category { font-size: 6px; top: 8%; }
+.folder-artwork-card .website-artwork-window { top: 23%; height: 42%; }
+.folder-artwork-card .website-artwork-title { font-size: 11px; bottom: 8%; }
+.folder-artwork-card .website-artwork-title > span { display: none; }
+.ribbon-card .website-artwork-category { font-size: 4px; }
+.ribbon-card .website-artwork-title { font-size: 8px; }
+.ribbon-card .website-artwork-title > span { display: none; }
+.manifesto-art-card .website-artwork-title { font-size: 13px; }
+.story-mini-art .website-artwork-title { font-size: 12px; }
+.mosaic-card .website-artwork-title { font-size: 14px; }
+.featured-stage-website { background: var(--blue-soft); }
+.featured-website-browser { position: absolute; inset: 13% 7% 16%; overflow: hidden; border-radius: 8px; background: var(--surface); box-shadow: 0 20px 40px color-mix(in srgb,var(--midnight) 13%,transparent); transform: rotate(-3deg); transition: transform .5s; }
+.featured-website-screen { position: absolute; inset: 27px 0 0; background: var(--surface); }
+.featured-website-screen > img { object-fit: contain; object-position: center; }
+@media (hover: hover) and (pointer: fine) { .featured-art:hover .featured-website-browser { transform: rotate(-1deg) translateY(-4px); } }
+@media (max-width: 1023px) {
+  .gallery-card .website-artwork-title { font-size: 13px; }
+  .mosaic-card .website-artwork-title { font-size: 11px; }
+}
+@media (max-width: 767px) {
+  .has-scroll-motion .gallery-hero > .ambient-motion-toggle { padding: 6px 9px; font-size: 9px; }
+  .gallery-card .artwork-type-badge { top: 6px; left: 6px; padding: 4px 5px; font-size: 6px; }
+  .gallery-card .website-artwork-category { font-size: 5px; }
+  .gallery-card .website-artwork-title { font-size: 10px; }
+  .gallery-card .website-artwork-title > span { font-size: 5px; margin-top: 5px; }
+  .gallery-card .website-artwork-toolbar { height: 5px; }
+  .gallery-card .website-artwork-screen { top: 5px; }
+  .gallery-card .website-artwork-toolbar > i { height: 1px; width: 1px; }
+  .manifesto-art-card .website-artwork-category, .ribbon-card .website-artwork-category { font-size: 4px; }
+  .manifesto-art-card .website-artwork-title { font-size: 9px; }
+  .manifesto-art-card .website-artwork-title > span { font-size: 5px; margin-top: 4px; }
+  .ribbon-card .website-artwork-title { font-size: 6px; }
+  .mosaic-card .website-artwork-category { font-size: 4px; }
+  .mosaic-card .website-artwork-title { font-size: 7px; }
+  .mosaic-card .website-artwork-title > span { display: none; }
+  .featured-website-browser { inset: 17% 5% 20%; border-radius: 6px; }
+  .featured-website-browser .featured-browser-toolbar { height: 19px; }
+  .featured-website-screen { top: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .featured-art:hover .featured-website-browser { transform: rotate(-3deg); } }
+@media (max-height: 700px) { .has-scroll-motion .gallery-hero > .ambient-motion-toggle { margin-top: 8px; min-height: 29px; padding: 5px 10px; font-size: 10px; } }
