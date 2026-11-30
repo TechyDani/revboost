@@ -67,3 +67,4 @@ HTTP checks verified all 18 content pages, robots/sitemap/icon, 27 unique intern
 Isolated route checks also verified provider acceptance/failure, recipient and reply-to fields, idempotency headers, signed receipt acceptance and tamper rejection, origin rejection and rate limiting. These use a mocked provider and send no emails.
 
 See `docs/assets.md` for sources, usage states and the hero generation prompt.
+# revboost
